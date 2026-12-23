@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a0f2e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="How Scary">
+<title>HOW SCARY</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shell" class="shell">
+  <div class="grip-shine"></div>
+
+  <div class="side side-left">
+    <button class="shoulder shoulder-l" data-btn="L" aria-label="L"><span>L</span></button>
+    <div class="dpad-well">
+      <div id="dpad" class="dpad" data-dpad="1" aria-label="direction pad">
+        <div class="dpad-bar dpad-v"></div>
+        <div class="dpad-bar dpad-h"></div>
+        <div class="dpad-dimple"></div>
+        <i class="arr arr-up"></i><i class="arr arr-down"></i><i class="arr arr-left"></i><i class="arr arr-right"></i>
+      </div>
+    </div>
+    <div class="pill-wrap pill-left">
+      <button class="pill" data-btn="MINUS" aria-label="minus (select)"><span>&minus;</span></button>
+      <em>SELECT</em>
+    </div>
+  </div>
+
+  <div class="center">
+    <div class="bezel">
+      <div class="screen-area" id="screenArea">
+        <canvas id="boardL" class="board" width="126" height="720" hidden></canvas>
+        <canvas id="screen" width="320" height="224"></canvas>
+        <canvas id="boardR" class="board" width="126" height="720" hidden></canvas>
+        <div id="overlay" class="overlay">
+          <img class="ov-logo" src="logo.png" alt="HOW SCARY">
+          <div id="ovText" class="ov-text">LOADING</div>
+          <div class="bar"><div id="bar" class="bar-fill"></div></div>
+          <div id="ovSub" class="ov-sub"></div>
+        </div>
+      </div>
+      <div class="bezel-foot">
+        <span id="led" class="led" title="power"></span>
+        <img class="brand" src="logo.png" alt="HOW SCARY">
+        <span class="spacer"></span>
+        <button class="tool" id="btnSound" aria-label="sound on or off" title="sound">
+          <svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="snd-on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke-width="2" stroke-linecap="round"/><path class="snd-off" d="M16 9l6 6M22 9l-6 6" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="tool" id="btnFull" aria-label="full screen" title="full screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+        </button>
+        <button class="tool" id="btnMenu" aria-label="menu" title="menu">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>
+        </button>
+      </div>
+    </div>
+    <div id="voiceBar" class="voice-bar" hidden><div id="voiceFill"></div></div>
+  </div>
+
+  <div class="deco" aria-hidden="true"><img src="logo.png" alt=""><span>POCKET SPOOK SYSTEM</span></div>
+
+  <div class="side side-right">
+    <button class="shoulder shoulder-r" data-btn="R" aria-label="R"><span>R</span></button>
+    <div class="face" aria-label="buttons">
+      <button class="fb fb-x" data-btn="X" aria-label="X"><span>X</span></button>
+      <button class="fb fb-a" data-btn="A" aria-label="A"><span>A</span></button>
+      <button class="fb fb-b" data-btn="B" aria-label="B"><span>B</span></button>
+      <button class="fb fb-y" data-btn="Y" aria-label="Y"><span>Y</span></button>
+    </div>
+    <div class="pill-wrap pill-right">
+      <button class="pill" data-btn="PLUS" aria-label="plus (start)"><span>+</span></button>
+      <em>START</em>
+    </div>
+    <div class="grille" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<div id="menu" class="menu" hidden>
+  <div class="menu-card">
+    <h2>HOW SCARY</h2>
+    <p class="menu-ver" id="menuVer"></p>
+    <div class="menu-row">
+      <button id="mSaveOut">Download save (.srm)</button>
+      <button id="mSaveIn">Load a save (.srm)</button>
+      <input id="mFile" type="file" accept=".srm,application/octet-stream" hidden>
+    </div>
+    <table class="keys">
+      <tr><th>Button</th><th>Keyboard</th><th>In the game</th></tr>
+      <tr><td>D-pad</td><td>arrow keys</td><td>walk</td></tr>
+      <tr><td class="k-y">Y</td><td>Y or J</td><td>fire</td></tr>
+      <tr><td class="k-b">B</td><td>B or K or Z</td><td>water</td></tr>
+      <tr><td class="k-a">A</td><td>A or L or Space</td><td>grass, talk, jump</td></tr>
+      <tr><td class="k-x">X</td><td>X or I</td><td>the spark</td></tr>
+      <tr><td>L</td><td>Q</td><td>fire (L)</td></tr>
+      <tr><td>R</td><td>R or W or E</td><td>the shield</td></tr>
+      <tr><td>+</td><td>Enter</td><td>pause (START)</td></tr>
+      <tr><td>&minus;</td><td>Shift or Backspace</td><td>helpers (SELECT)</td></tr>
+    </table>
+    <p class="menu-note">Game pads work too (a second pad plays the ghost friend). The game saves in this browser.</p>
+    <button id="mClose" class="menu-close">Back to the game</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
