@@ -2,163 +2,291 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HOW SCARY: a spooky-cute adventure designed by a five year old</title>
-<meta name="description" content="HOW SCARY is a spooky-cute top-down adventure for the Mega Drive, the Switch and your browser, designed by a five year old with his dad. Free to play.">
-<meta name="theme-color" content="#1a0f2e">
+<meta name="description" content="HOW SCARY is a spooky-cute top-down adventure for the Mega Drive, the Switch and your browser, designed by a five year old with his dad. Free to play. Step into the den and switch on the TV.">
+<meta name="theme-color" content="#120a24">
+<link rel="canonical" href="https://howscary.boo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HOW SCARY">
 <meta property="og:title" content="HOW SCARY">
 <meta property="og:description" content="A spooky-cute adventure designed by a five year old with his dad. Play it free in your browser, on a Mega Drive or on a homebrew Switch.">
-<meta property="og:image" content="https://howscary.boo/img/graveyard.png">
+<meta property="og:image" content="https://howscary.boo/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A cosy den at night: an old television playing HOW SCARY, Hikari the little ghost, toy bricks and crayon drawings">
 <meta property="og:url" content="https://howscary.boo/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
+<link rel="apple-touch-icon" href="play/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="ui/howscary.woff2" crossorigin>
+<link rel="stylesheet" href="ui/den.css">
+<link rel="stylesheet" href="ui/tv.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
-<body>
-<div class="wrap">
+<body data-den>
 
-<nav class="top">
-  <a class="brand" href="./"><img class="px" src="img/logo.png" alt="HOW SCARY"></a>
-  <div class="links">
-    <a href="play/">Play</a>
-    <a href="guide/">Guide</a>
-    <a href="#download">Download</a>
-    <a href="#controls">Controls</a>
-    <a href="credits.html">Credits</a>
+<a class="skip" href="#play">Skip to PLAY</a>
+
+<!-- THE ROOM. The picture is there from the first moment (and stays when there is no WebGL or JavaScript); the 3D room
+     is drawn on the canvas over it. The signs are ordinary links: change their words here. data-at = where the sign
+     hangs in the 3D room (metres: x right, y into the room, z up); style = where it hangs on the picture, wide and tall. -->
+<div id="room">
+  <div class="flatbox" id="flat">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset="img/den-tall.webp" width="900" height="1800">
+      <img src="img/den-wide.webp" alt="A cosy den at night. An old television with horns shows the game, with two home-made consoles in front of it. Around it: a bookshelf with a big open book, a pinboard, a cassette player, a jar of coins, a desk full of crayon drawings under a moonlit window, a castle and a dragon made of toy bricks, and a cat asleep on a beanbag." width="1920" height="1080" fetchpriority="high">
+    </picture>
   </div>
-</nav>
+  <canvas id="den" aria-hidden="true"></canvas>
+  <nav class="signs" id="signs" aria-label="Things in the room">
+    <a class="sign big" href="#play" data-at="0,1.46,.535" style="--x:50.0;--y:69.4;--tx:50.0;--ty:64.9"><b>PLAY</b></a>
+    <a class="sign" href="#download" data-at="0,.86,.215" style="--x:50.0;--y:75.5;--tx:49.9;--ty:80.1">DOWNLOADS</a>
+    <a class="sign" href="#guide" data-at="-2.34,1.9,.70" style="--x:10.1;--y:61.2;--tx:19;--ty:58.0">THE GUIDE</a>
+    <a class="sign" href="#board" data-at="-1.38,2.33,1.80" style="--x:28.1;--y:28.3;--tx:19;--ty:31.9">PINBOARD</a>
+    <a class="sign" href="#credits" data-at="-1.42,1.76,.24" style="--x:25.3;--y:75.5;--tx:19;--ty:69.8">CREDITS</a>
+    <a class="sign" href="#tip" data-at=".80,1.62,.80" style="--x:64.6;--y:59.7;--tx:80;--ty:57.1">TIPS</a>
+    <a class="sign" href="#about" data-at="1.98,1.58,.60" style="--x:86.0;--y:66.4;--tx:80;--ty:62.4">THE DESK</a>
+    <a class="sign" href="#pictures" data-at="2.0,2.33,1.40" style="--x:81.5;--y:39.6;--tx:80;--ty:40.9">PICTURES</a>
+  </nav>
+</div>
 
-<header class="hero">
-  <img class="logo px" src="img/logo.png" alt="HOW SCARY" width="301" height="60">
+<!-- first words, bottom left, in one of the game's talking boxes -->
+<header id="hello">
+  <h1><img class="px" src="img/logo.png" alt="HOW SCARY" width="301" height="60"></h1>
   <p class="tag">A spooky-cute adventure <em>designed by a five year old</em> with his dad.</p>
-  <p class="pitch">You start with a rusty old sword. Win back the elemental spirits (fire, water, grass, shield and spark) and find hundreds of silly weapons, from spears to boomerang bones.
-  Cross <b>seven worlds</b>: the Haunted Lands, the Ice World, the Desert, the Fire World, the Electric World,
-  Candy World and outer space, with four castles, a ghost ship, a museum to fill and more than 40 bosses on the way.
-  Bring a friend: a second player is Hikari, a little ghost who helps.</p>
-  <div class="cta">
-    <a class="btn play" href="play/">PLAY IN YOUR BROWSER</a>
-    <a class="btn ghost" href="#download">Download</a>
-    <a class="btn guidelink" href="guide/">The guide</a>
-  </div>
-  <p class="pitch" style="font-size:15px">Free. Works with a keyboard, a game pad or a touch screen. No sign-up.</p>
+  <p class="cta"><a class="key go" href="play/" data-tv>PLAY NOW</a> <a class="key" href="#about">WHAT IS IT?</a></p>
+  <p class="hint"><span class="hk" aria-hidden="true"></span><span><b>HIKARI:</b> <span id="say">WELCOME TO THE DEN! TOUCH ANYTHING THAT GLOWS.</span></span></p>
 </header>
 
-<section>
-  <h2>A <span class="em">huge</span> adventure</h2>
-  <p class="lead">Every monster, boss and spirit was invented by a five year old: drawn, built out of bricks or
-  described at the dinner table, then turned into pixels by his dad. It kept growing.</p>
-  <div class="stats">
-    <div><b>7</b><span>worlds</span></div>
-    <div><b>40+</b><span>bosses</span></div>
-    <div><b>130+</b><span>kinds of monster</span></div>
-    <div><b>20</b><span>mini games</span></div>
-    <div><b>200+</b><span>secrets</span></div>
-    <div><b>~300</b><span>things for the museum</span></div>
-  </div>
-  <div class="features">
-    <div class="feat"><b>Seven worlds</b><span>The Haunted Lands and their caves, the Ice World, the Desert, the Fire World, the Electric World, Candy World and space: each with its own village, monsters, music and boss.</span></div>
-    <div class="feat"><b>Elemental spirits</b><span>Fire, water, grass, a shield and a lightning spark. Every monster has a weakness: find it.</span></div>
-    <div class="feat"><b>Castles and bosses</b><span>The Black Castle, the Ice Castle, the Sandstone Castle and the Fire Castle. The Troll-Dragon, the Ice Runner, the Hole Eater, Boss Missile, the Snake of Fire and many more, each with its own song.</span></div>
-    <div class="feat"><b>Fishing, everywhere</b><span>Ponds, rivers, ice holes, lava, an oasis, the open sea, a chocolate river, even the moon. Dive under the jetty or row out to the deep.</span></div>
-    <div class="feat"><b>A pile of weapons</b><span>Twelve kinds, all made up as you go, with their own looks, powers and daft names. Try some from the big chest at the shrine.</span></div>
-    <div class="feat"><b>A museum to fill</b><span>Every fish, critter, fossil and gem you find goes on display in Butterfish's museum.</span></div>
-    <div class="feat"><b>Out to sea</b><span>Beaches, Gull's Cove, Wreck Point, a ghost ship full of pirates and Squid a Pirate's 18-hole mini golf.</span></div>
-    <div class="feat"><b>Mini games</b><span>Archery, tennis, a snowboard race, toad racing, skull hacky sack, mining, netting dragonflies and more.</span></div>
-    <div class="feat"><b>After the ending</b><span>The Deep: 30 floors under the shrine. The Sky Tower. Mazes that are different every time.</span></div>
-    <div class="feat"><b>Two players</b><span>Plug in a second pad and play Hikari, the ghost friend who sparks, glows and gives hints.</span></div>
-  </div>
+<!-- the plain menu: always there, works without JavaScript -->
+<details id="menu">
+  <summary aria-label="Menu"><span>MENU</span></summary>
+  <nav aria-label="All places">
+    <ul>
+      <li><a class="i-spark" href="play/" data-tv>PLAY THE GAME</a></li>
+      <li><a class="i-cell" href="#download">DOWNLOADS</a></li>
+      <li><a class="i-key" href="guide/">THE WHOLE GUIDE</a></li>
+      <li><a class="i-fossil" href="#guide">THE BIG BOOK</a></li>
+      <li><a class="i-shield" href="#controls">CONTROLS</a></li>
+      <li><a class="i-snow" href="#worlds">WORLDS</a></li>
+      <li><a class="i-skull" href="#bosses">BOSSES</a></li>
+      <li><a class="i-bricks" href="#about">ABOUT THE GAME</a></li>
+      <li><a class="i-fish" href="#pictures">PICTURES</a></li>
+      <li><a class="i-coin" href="#tip">PAY WHAT YOU LIKE</a></li>
+      <li><a class="i-gear" href="#credits">CREDITS</a></li>
+    </ul>
+    <p class="jsonly switches"><button type="button" id="bSound" aria-pressed="false">MUSIC: OFF</button> <button type="button" id="bMove" aria-pressed="false">STAND STILL: OFF</button></p>
+  </nav>
+</details>
+<button type="button" id="note" class="jsonly" aria-pressed="false" aria-label="Music"><span aria-hidden="true"></span></button>
+<div class="arrows jsonly" id="arrows" hidden><button type="button" id="aL" aria-label="Look left">&larr;</button><button type="button" id="aR" aria-label="Look right">&rarr;</button></div>
+
+<main id="places">
+
+<!-- ======================================================== THE TELEVISION -->
+<section class="place tv" id="play" data-spot="play" aria-labelledby="h-play" tabindex="-1">
+  <header class="plaque"><h2 id="h-play">PLAY</h2></header>
+  <div class="pages"><div class="flow">
+    <article class="leaf">
+      <p class="big">HOW SCARY runs right here in your browser.</p>
+      <p class="cta"><a class="key go" href="play/">PLAY FULL SCREEN</a></p>
+      <p class="fine">Free. Works with a keyboard, a game pad or a touch screen. No sign-up. About 55 MB loads the first time.</p>
+      <p class="fine"><a href="#download">Or take it home with you</a> &middot; <a href="#controls">The controls</a></p>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
 </section>
 
-<section id="guide">
-  <a class="box guidebox" href="guide/">
-    <h3>Stuck? Read the guide!</h3>
-    <p>Maps of every world, every boss and how to beat it, all the monsters, fish, artifacts and secrets. The answers to
-    riddles stay folded away until you tap <b>Show me</b>.</p>
-  </a>
-</section>
-
-<section id="pictures">
-  <h2>Pictures</h2>
-  <div class="gallery">
-    <figure><img class="px" src="img/graveyard.png" alt="The Oni Knight and Hikari in a graveyard at night" loading="lazy" width="960" height="672"><figcaption>Two players: Hikari joins in the graveyard</figcaption></figure>
-    <figure><img class="px" src="img/candy.png" alt="Sugar Meadow, full of sweets and rainbows" loading="lazy" width="960" height="672"><figcaption>Sugar Meadow in Candy World</figcaption></figure>
-    <figure><img class="px" src="img/boss.png" alt="A boss fight on a pink checkered floor" loading="lazy" width="960" height="672"><figcaption>A boss! Hikari hides.</figcaption></figure>
-    <figure><img class="px" src="img/fishing.png" alt="Fishing on the moon, catching a comet salmon" loading="lazy" width="960" height="672"><figcaption>Fishing on the moon: a Comet Salmon</figcaption></figure>
-    <figure><img class="px" src="img/moon.png" alt="A shuttle landing on the moon with Earth in the sky" loading="lazy" width="960" height="672"><figcaption>The shuttle floats down to the moon</figcaption></figure>
-    <figure><img class="px" src="img/museum.png" alt="The museum lobby" loading="lazy" width="960" height="672"><figcaption>The museum lobby, waiting to be filled</figcaption></figure>
-    <figure><img class="px" src="img/underwater.png" alt="Diving under the jetty" loading="lazy" width="960" height="672"><figcaption>Diving under the jetty</figcaption></figure>
-    <figure><img class="px" src="img/jetty.png" alt="A boat jetty at sea with a big bell" loading="lazy" width="960" height="672"><figcaption>Ring the bell for the boat</figcaption></figure>
-  </div>
-
-  <div class="box oni">
-    <img src="img/oni_knight_model.jpg" alt="A 3D printed bronze model of the Oni Knight with big horns, on a black stand" loading="lazy" width="900" height="1195">
-    <div>
-      <h3>The Oni Knight, for real</h3>
-      <p>The hero of HOW SCARY is the Oni Knight: horned helmet, layered armour, and a lot of courage for someone so small.
-      Here he is as a 3D printed model, standing guard on the table where the game gets designed.</p>
-    </div>
-  </div>
-</section>
-
-<section id="download">
-  <h2>Play it <span class="em">your way</span></h2>
-  <div class="box pwyl" id="tip">
-    <h3>Pay what you like (nothing is fine!)</h3>
-    <p style="margin:0;color:var(--soft)">HOW SCARY is free to play and free to download, and it always will be. If it made
-    your family laugh (or scream) and you would like to say thanks, you can leave a small tip. It is completely optional
-    and you get exactly the same game either way.</p>
-    <div class="tips">
-      <a class="btn tip" href="https://paypal.me/referref/2AUD" rel="noopener">A$2</a>
-      <a class="btn tip" href="https://paypal.me/referref/5AUD" rel="noopener">A$5</a>
-      <a class="btn tip" href="https://paypal.me/referref/10AUD" rel="noopener">A$10</a>
-      <a class="btn tip ghost" href="https://paypal.me/referref" rel="noopener">Any amount</a>
-      <span class="note">Opens PayPal. Or just scroll down and grab the game.</span>
-    </div>
-  </div>
-
-
-  <div class="dl">
-    <div class="box">
+<!-- ======================================================== THE LOW TABLE: DOWNLOADS -->
+<section class="place talk" id="download" data-spot="download" aria-labelledby="h-download" tabindex="-1">
+  <header class="plaque"><h2 id="h-download">PLAY IT YOUR WAY</h2></header>
+  <nav class="tabs" aria-label="Ways to play"><a href="#get-browser">BROWSER</a><a href="#get-megadrive">MEGA DRIVE</a><a href="#get-switch">SWITCH</a></nav>
+  <div class="pages"><div class="flow">
+    <article class="leaf" id="get-browser">
       <h3>In your browser</h3>
-      <p style="margin:0;color:var(--soft)">The Switch version, right here. Keyboard, game pads (two pads for two players) or touch.
-      Your save stays in this browser; the menu button can download it.</p>
-      <a class="btn play" href="play/">Play now</a>
+      <p>The Switch version, right here. Keyboard, game pads (two pads for two players) or touch. Your save stays in this browser; the menu button can download it.</p>
+      <p class="cta"><a class="key go" href="play/" data-tv>PLAY NOW</a></p>
       <ol>
-        <li>Click or tap the screen to start the sound.</li>
-        <li>About 40 MB loads the first time (the voices are most of it).</li>
-        <li>The <b>&middot;&middot;&middot;</b> button shows the keys and saves.</li>
+        <li>Press PLAY NOW. If it is quiet, click or tap the screen once.</li>
+        <li>About 55 MB loads the first time (the voices are about half of it).</li>
+        <li>The <b>MORE</b> button shows the keys and saves.</li>
       </ol>
-    </div>
-    <div class="box">
+    </article>
+    <article class="leaf" id="get-megadrive">
       <h3>Mega Drive / Genesis</h3>
-      <p style="margin:0;color:var(--soft)">The original cartridge version (4 MB ROM, saves to battery memory).
-      Some of the newest areas, like Candy World and space, are in the Switch and browser versions only.</p>
-      <a class="btn md" href="https://github.com/referefref/howscary/releases/latest/download/howscary_megadrive.bin">Download ROM <small>4 MB</small></a>
+      <p>The original cartridge version (4 MB ROM, saves to battery memory). It has the main story. Some of the newest areas, like Candy World and space, are in the Switch and browser versions only.</p>
+      <p class="cta"><a class="key sea" href="https://github.com/referefref/howscary/releases/latest/download/howscary_megadrive.bin">DOWNLOAD ROM <small>4 MB</small></a></p>
       <ol>
         <li>Open it in any Mega Drive / Genesis emulator, for example Genesis Plus GX (RetroArch) or BlastEm.</li>
         <li>Or copy it to a flash cartridge and play it on a real console.</li>
         <li>A 3 button pad works; a 6 button pad is nicer. Pad 2 plays Hikari.</li>
       </ol>
-    </div>
-    <div class="box">
+    </article>
+    <article class="leaf" id="get-switch">
       <h3>Nintendo Switch (homebrew)</h3>
-      <p style="margin:0;color:var(--soft)">The biggest version: HD pictures, voices, sound effects and drums.
-      For homebrew-enabled consoles only.</p>
-      <a class="btn sw" href="https://github.com/referefref/howscary/releases/latest/download/howscary_switch.nsp">Download NSP <small>34 MB</small></a>
+      <p>The biggest version: HD pictures, voices, sound effects and drums. For homebrew-enabled consoles only.</p>
+      <p class="cta"><a class="key candy" href="https://github.com/referefref/howscary/releases/latest/download/howscary_switch.nsp">DOWNLOAD NSP <small>45 MB</small></a></p>
       <ol>
         <li>Copy <code>howscary_switch.nsp</code> to the SD card.</li>
         <li>Install it with your homebrew NSP installer.</li>
         <li>Start HOW SCARY from the Home menu. Controller 2 plays Hikari.</li>
       </ol>
-    </div>
-  </div>
+      <p class="fine">Pay what you like, and nothing is fine: <a href="#tip">the tip jar</a>. The game is the same either way. Not affiliated with or endorsed by SEGA or Nintendo.</p>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
 </section>
 
-<section id="controls">
-  <h2>Controls</h2>
-  <p class="lead">You fight with spirits: each button summons one. Walk into things to push stones, open chests and talk.</p>
-  <div class="controls-grid">
-    <div class="box">
-      <h3>Browser and Switch</h3>
+<!-- ======================================================== THE DESK -->
+<section class="place paper" id="about" data-spot="about" aria-labelledby="h-about" tabindex="-1">
+  <header class="plaque"><h2 id="h-about">THE SKETCH DESK</h2></header>
+  <nav class="tabs" aria-label="On the desk"><a href="#what">THE GAME</a><a href="#made">HOW IT IS MADE</a><a href="#inside">WHAT IS INSIDE</a><a href="#pictures">PICTURES</a><a href="#oni">THE ONI KNIGHT</a></nav>
+  <div class="pages"><div class="flow">
+    <article class="leaf" id="what">
+      <h3>A huge adventure</h3>
+      <p>You start with a rusty old sword. Win back the elemental spirits (fire, water, grass, shield and spark) and find hundreds of silly weapons, from spears to boomerang bones.</p>
+      <p>Cross <b>seven worlds</b>: the Haunted Lands, the Ice World, the Desert, the Fire World, the Electric World, Candy World and outer space, with six castles, a ghost ship, a museum to fill and 47 bosses on the way.</p>
+      <p>Bring a friend: a second player is Hikari, a little ghost who helps.</p>
+      <p class="cta"><a class="key go" href="play/">PLAY NOW</a></p>
+    </article>
+    <article class="leaf" id="made">
+      <h3>Drawn, built, or told at dinner</h3>
+      <p>Every monster, boss and spirit was invented by a five year old: drawn, built out of bricks or described at the dinner table, then turned into pixels by his dad. It kept growing.</p>
+      <ul class="stats">
+        <li><b>7</b> worlds</li><li><b>47</b> bosses</li><li><b>147</b> kinds of monster</li><li><b>25</b> mini games</li><li><b>216</b> hidden things</li><li><b>327</b> things for the museum</li>
+      </ul>
+    </article>
+    <article class="leaf" id="inside">
+      <h3>What is inside</h3>
+      <dl class="feats">
+        <div><dt>Seven worlds</dt><dd>The Haunted Lands and their caves, the Ice World, the Desert, the Fire World, the Electric World, Candy World and space: each with its own village or folk, monsters, music and bosses.</dd></div>
+        <div><dt>Elemental spirits</dt><dd>Fire, water, grass, a shield and a lightning spark. Every monster has a weakness: find it.</dd></div>
+        <div><dt>Castles and bosses</dt><dd>The Black Castle, the Ice Castle, the Sandstone Castle, the Fire Castle, and two more on the moon and inside it. The Troll-Dragon, the Ice Runner, the Hole Eater, Boss Missile, the Snake of Fire and many more.</dd></div>
+        <div><dt>Fireworks</dt><dd>Win a castle and there is a show in the sky over it, just for you and Hikari. The gallery at home plays them again.</dd></div>
+        <div><dt>Fishing, everywhere</dt><dd>Ponds, rivers, ice holes, lava, an oasis, the open sea, a chocolate river, even the moon. Dive under the jetty or row out to the deep.</dd></div>
+        <div><dt>A pile of weapons</dt><dd>Twelve kinds, all made up as you go, with their own looks, powers and daft names. Try some from the big chest at the shrine.</dd></div>
+        <div><dt>A museum to fill</dt><dd>Every fish, critter, fossil and gem you find goes on display in Butterfish's museum.</dd></div>
+        <div><dt>Out to sea</dt><dd>Beaches, Gull's Cove, Wreck Point, a ghost ship full of pirates and Squid a Pirate's 18-hole mini golf.</dd></div>
+        <div><dt>Mini games</dt><dd>Archery, tennis, a snowboard race, toad racing, a moon scooter race, skull hacky sack, mining, netting dragonflies and more.</dd></div>
+        <div><dt>After the ending</dt><dd>The Deep: 30 floors under the shrine. The Sky Tower. Mazes that are different every time.</dd></div>
+        <div><dt>Two players</dt><dd>Plug in a second pad and play Hikari, the ghost friend who sparks, glows and gives hints.</dd></div>
+        <div><dt>Too hard? Skip it</dt><dd>If a boss scares you twice in a row, you may skip him and still get everything a win gives.</dd></div>
+      </dl>
+    </article>
+    <article class="leaf" id="pictures">
+      <h3>Pictures</h3>
+      <div class="gallery">
+        <figure><img class="px" src="img/shots/graveyard.webp" alt="The Oni Knight and Hikari in a graveyard at night" loading="lazy" width="320" height="224"><figcaption>Two players: Hikari joins in the graveyard</figcaption></figure>
+        <figure><img src="img/shots/fireworks.webp" alt="The hero and Hikari watch fireworks over the Black Castle; one makes a ghost" loading="lazy" width="640" height="360"><figcaption>Fireworks over the Black Castle</figcaption></figure>
+        <figure><img class="px" src="img/shots/candy.webp" alt="Sugar Meadow, full of sweets and rainbows" loading="lazy" width="320" height="224"><figcaption>Sugar Meadow in Candy World</figcaption></figure>
+        <figure><img class="px" src="img/shots/race.webp" alt="A scooter race on the moon, seen from behind" loading="lazy" width="320" height="224"><figcaption>The scooter race on the moon</figcaption></figure>
+        <figure><img class="px" src="img/shots/boss.webp" alt="A boss fight on a pink checkered floor" loading="lazy" width="320" height="224"><figcaption>A boss! Hikari hides.</figcaption></figure>
+        <figure><img class="px" src="img/shots/boat.webp" alt="Fishing from a rowing boat at sea, a fish leaps" loading="lazy" width="320" height="224"><figcaption>Out at sea in the rowing boat</figcaption></figure>
+        <figure><img src="img/shots/ship.webp" alt="On the deck of the ghost ship" loading="lazy" width="640" height="360"><figcaption>All aboard the ghost ship</figcaption></figure>
+        <figure><img class="px" src="img/shots/lava.webp" alt="Fishing in a lake of lava with volcanoes behind it" loading="lazy" width="320" height="224"><figcaption>Yes, you can fish in lava</figcaption></figure>
+        <figure><img class="px" src="img/shots/fishing.webp" alt="Fishing on the moon, catching a comet salmon" loading="lazy" width="320" height="224"><figcaption>Fishing on the moon: a Comet Salmon</figcaption></figure>
+        <figure><img class="px" src="img/shots/moon.webp" alt="A shuttle landing on the moon with Earth in the sky" loading="lazy" width="320" height="224"><figcaption>The shuttle floats down to the moon</figcaption></figure>
+        <figure><img class="px" src="img/shots/lake.webp" alt="A dark castle on a glowing lake inside the moon" loading="lazy" width="320" height="224"><figcaption>The Lake Castle, inside the moon</figcaption></figure>
+        <figure><img class="px" src="img/shots/gang.webp" alt="Five silly baddies in a room of toy blocks" loading="lazy" width="320" height="224"><figcaption>The Lake Castle gang, all at once</figcaption></figure>
+        <figure><img src="img/shots/caves.webp" alt="A cave full of rainbow crystals" loading="lazy" width="640" height="360"><figcaption>Rainbow crystals under the ground</figcaption></figure>
+        <figure><img class="px" src="img/shots/museum.webp" alt="The museum lobby" loading="lazy" width="320" height="224"><figcaption>The museum lobby, waiting to be filled</figcaption></figure>
+        <figure><img class="px" src="img/shots/workshop.webp" alt="A workshop with shelves full of baddies' heads" loading="lazy" width="320" height="224"><figcaption>The Baddie Workshop: pick a head</figcaption></figure>
+        <figure><img class="px" src="img/shots/underwater.webp" alt="Diving under the jetty" loading="lazy" width="320" height="224"><figcaption>Diving under the jetty</figcaption></figure>
+        <figure><img class="px" src="img/shots/jetty.webp" alt="A boat jetty at sea with a big bell" loading="lazy" width="320" height="224"><figcaption>Ring the bell for the boat</figcaption></figure>
+        <figure><img src="img/shots/fireworks2.webp" alt="Fireworks over the ghost ship; one makes an anchor" loading="lazy" width="640" height="360"><figcaption>Fireworks over the ghost ship</figcaption></figure>
+      </div>
+    </article>
+    <article class="leaf" id="oni" data-spot="oni">
+      <h3>The Oni Knight, for real</h3>
+      <div class="oni">
+        <img src="img/oni_knight_model.jpg" alt="A 3D printed bronze model of the Oni Knight with big horns, on a black stand" loading="lazy" width="900" height="1195">
+        <p>The hero of HOW SCARY is the Oni Knight: horned helmet, layered armour, and a lot of courage for someone so small. Here he is as a 3D printed model, standing guard on the table where the game gets designed.</p>
+      </div>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
+</section>
+
+<!-- ======================================================== THE BIG BOOK -->
+<section class="place book" id="guide" data-spot="guide" aria-labelledby="h-guide" tabindex="-1">
+  <header class="plaque"><h2 id="h-guide">THE BIG BOOK</h2></header>
+  <nav class="tabs" aria-label="In the book"><a href="#guide-start">START</a><a href="#guide-look">LOOK IT UP</a><a href="#guide-chapters">THE ADVENTURE</a></nav>
+  <div class="pages"><div class="flow">
+    <article class="leaf" id="guide-start">
+      <h3>Stuck? Read the guide!</h3>
+      <p>Maps of every world, every boss and how to beat it, all the monsters, fish, artifacts and secrets.</p>
+      <p>The answers to riddles stay folded away until you tap <b>Show me</b>, so nobody spoils a surprise by accident.</p>
+      <p class="cta"><a class="key go" href="guide/">OPEN THE GUIDE</a></p>
+    </article>
+    <article class="leaf" id="guide-look">
+      <h3>Look it up</h3>
+      <ul class="look">
+        <li><a href="guide/howto.html"><b>How to play</b> the buttons, the spirits, saving, two players</a></li>
+        <li><a href="guide/monsters.html"><b>Monsters</b> 147 kinds, each with a weakness and a tip</a></li>
+        <li><a href="guide/bosses.html"><b>Bosses</b> 47 fights: every move and what beats them</a></li>
+        <li><a href="guide/weapons.html"><b>Weapons</b> twelve kinds, all with silly names</a></li>
+        <li><a href="guide/artifacts.html"><b>Artifacts</b> one of each, with a riddle</a></li>
+        <li><a href="guide/secrets.html"><b>Hidden things</b> 216 of them, and 42 side quests</a></li>
+        <li><a href="guide/minigames.html"><b>Mini games</b> 25 of them, golf and the fishing views</a></li>
+        <li><a href="guide/skytower.html"><b>Sky Tower</b> all 30 puzzle floors</a></li>
+        <li><a href="guide/creatures.html"><b>Fish and creatures</b> 87 fish, 128 creatures and more</a></li>
+        <li><a href="guide/collection.html"><b>Collection</b> 327 things for the museum</a></li>
+      </ul>
+    </article>
+    <article class="leaf" id="guide-chapters">
+      <h3>The adventure, in the order you play it</h3>
+      <ol class="chapters">
+<!--chapters-->
+<li><a href="guide/first-night.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 0%"></i><b>1</b> <span>The First Night: The Shrine and Your Home</span></a></li>
+<li><a href="guide/mothlight.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 0%"></i><b>2</b> <span>Mothlight Village</span></a></li>
+<li><a href="guide/tavern.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 0%"></i><b>3</b> <span>The Busy Tavern and Madam Kusuri</span></a></li>
+<li><a href="guide/haunted-lands.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 0%"></i><b>4</b> <span>The Haunted Lands</span></a></li>
+<li><a href="guide/underground.html"><i class="thumb" style="background-size:600% 600%;background-position:80% 0%"></i><b>5</b> <span>The Underground</span></a></li>
+<li><a href="guide/black-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:100% 0%"></i><b>6</b> <span>The Black Castle</span></a></li>
+<li><a href="guide/ice-world.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 20%"></i><b>7</b> <span>The Ice World</span></a></li>
+<li><a href="guide/frostmere.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 20%"></i><b>8</b> <span>Frostmere (and the Hamlets)</span></a></li>
+<li><a href="guide/ice-mountain.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 20%"></i><b>9</b> <span>The Ice Mountain</span></a></li>
+<li><a href="guide/ice-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 20%"></i><b>10</b> <span>The Ice Castle</span></a></li>
+<li><a href="guide/desert.html"><i class="thumb" style="background-size:600% 600%;background-position:80% 20%"></i><b>11</b> <span>The Desert</span></a></li>
+<li><a href="guide/sunwell.html"><i class="thumb" style="background-size:600% 600%;background-position:100% 20%"></i><b>12</b> <span>Sunwell and the Buried Tomb</span></a></li>
+<li><a href="guide/sandstone-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 40%"></i><b>13</b> <span>The Sandstone Castle</span></a></li>
+<li><a href="guide/fire-world.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 40%"></i><b>14</b> <span>The Fire World</span></a></li>
+<li><a href="guide/emberfall.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 40%"></i><b>15</b> <span>Emberfall</span></a></li>
+<li><a href="guide/cinderwilds.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 40%"></i><b>16</b> <span>The Cinderwilds</span></a></li>
+<li><a href="guide/ember-mines.html"><i class="thumb" style="background-size:600% 600%;background-position:80% 40%"></i><b>17</b> <span>The Ember Mines</span></a></li>
+<li><a href="guide/dragonfly-swamp.html"><i class="thumb" style="background-size:600% 600%;background-position:100% 40%"></i><b>18</b> <span>The Dragonfly Swamp</span></a></li>
+<li><a href="guide/electric-world.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 60%"></i><b>19</b> <span>The Electric World</span></a></li>
+<li><a href="guide/dark-forest.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 60%"></i><b>20</b> <span>The Dark Forest and its Poisons</span></a></li>
+<li><a href="guide/thunder-spire.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 60%"></i><b>21</b> <span>The Thunder Spire and the Lightning Gauntlet</span></a></li>
+<li><a href="guide/fire-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 60%"></i><b>22</b> <span>The Fire Castle</span></a></li>
+<li><a href="guide/river-cove.html"><i class="thumb" style="background-size:600% 600%;background-position:80% 60%"></i><b>23</b> <span>The Museum, the River, Gull's Cove and Wreck Point</span></a></li>
+<li><a href="guide/beaches.html"><i class="thumb" style="background-size:600% 600%;background-position:100% 60%"></i><b>24</b> <span>The Beaches and the Long Jetty</span></a></li>
+<li><a href="guide/sea-ship.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 80%"></i><b>25</b> <span>The Open Sea and the Ghost Ship</span></a></li>
+<li><a href="guide/mazes.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 80%"></i><b>26</b> <span>The Mazes</span></a></li>
+<li><a href="guide/the-deep.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 80%"></i><b>27</b> <span>The Deep</span></a></li>
+<li><a href="guide/sweet-world.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 80%"></i><b>28</b> <span>The Sweet World (the Candy World)</span></a></li>
+<li><a href="guide/candy-factory.html"><i class="thumb" style="background-size:600% 600%;background-position:80% 80%"></i><b>29</b> <span>The Candy Factory and the Sour Lake</span></a></li>
+<li><a href="guide/space-station.html"><i class="thumb" style="background-size:600% 600%;background-position:100% 80%"></i><b>30</b> <span>The Space Station and the Moon</span></a></li>
+<li><a href="guide/stream-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:0% 100%"></i><b>31</b> <span>The Stream Castle and the Lake inside the Moon</span></a></li>
+<li><a href="guide/lake-castle.html"><i class="thumb" style="background-size:600% 600%;background-position:20% 100%"></i><b>32</b> <span>The Cracks in the Moon and the Lake Castle</span></a></li>
+<li><a href="guide/workshop.html"><i class="thumb" style="background-size:600% 600%;background-position:40% 100%"></i><b>33</b> <span>The Baddie Workshop and the Three Final Bosses</span></a></li>
+<li><a href="guide/moon-scooter.html"><i class="thumb" style="background-size:600% 600%;background-position:60% 100%"></i><b>34</b> <span>The Moon Scooter and the Last Shard</span></a></li>
+<!--/chapters-->
+      </ol>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
+</section>
+
+<!-- ======================================================== THE PINBOARD -->
+<section class="place cork" id="board" data-spot="board" aria-labelledby="h-board" tabindex="-1">
+  <header class="plaque"><h2 id="h-board">THE PINBOARD</h2></header>
+  <nav class="tabs" aria-label="On the pinboard"><a href="#controls">BROWSER + SWITCH</a><a href="#controls-md">MEGA DRIVE</a><a href="#controls-p2">PLAYER 2</a><a href="#worlds">WORLDS</a><a href="#bosses">BOSSES</a></nav>
+  <div class="pages"><div class="flow">
+    <article class="leaf" id="controls">
+      <h3>Controls: browser and Switch</h3>
+      <p class="fine">You fight with spirits: each button summons one. Walk into things to push stones, open chests and talk.</p>
       <table class="keys">
         <tr><th>Switch</th><th>Keyboard</th><th>What it does</th></tr>
         <tr><td>D-pad / stick</td><td><kbd>&larr;</kbd> <kbd>&uarr;</kbd> <kbd>&rarr;</kbd> <kbd>&darr;</kbd></td><td>walk</td></tr>
@@ -171,9 +299,9 @@
         <tr><td>+</td><td><kbd>Enter</kbd></td><td>pause (then a hint, a potion or save)</td></tr>
         <tr><td>&minus;</td><td><kbd>Shift</kbd> or <kbd>Backspace</kbd></td><td>your helpers</td></tr>
       </table>
-    </div>
-    <div class="box">
-      <h3>Mega Drive</h3>
+    </article>
+    <article class="leaf" id="controls-md">
+      <h3>Controls: Mega Drive</h3>
       <table class="keys">
         <tr><th>3 button</th><th>6 button</th><th>What it does</th></tr>
         <tr><td>D-pad</td><td>D-pad</td><td>walk</td></tr>
@@ -185,27 +313,114 @@
         <tr><td>START</td><td>START</td><td>pause (then a hint, a potion or save)</td></tr>
         <tr><td>START, LEFT</td><td>MODE</td><td>your helpers</td></tr>
       </table>
-    </div>
-    <div class="box">
+    </article>
+    <article class="leaf" id="controls-p2">
       <h3>Player 2: Hikari</h3>
       <table class="keys">
-        <tr><th>Mega Drive pad 2</th><th>Switch / pad 2</th><th>Hikari does</th></tr>
-        <tr><td>D-pad</td><td>D-pad / stick</td><td>float about (through walls!)</td></tr>
-        <tr><td>A</td><td>Y</td><td>a little spark that finds the nearest monster</td></tr>
-        <tr><td>B</td><td>B</td><td>a glow that dazes monsters</td></tr>
-        <tr><td>C</td><td>A</td><td>a hint, and secrets sparkle</td></tr>
+        <tr><th>Browser / Switch</th><th>Hikari does</th></tr>
+        <tr><td>D-pad / stick</td><td>float about (through walls!)</td></tr>
+        <tr><td>Y</td><td>a quick dash that bumps monsters; hold it with a full meter for BIG HIKARI</td></tr>
+        <tr><td>B</td><td>a glow that dazes monsters</td></tr>
+        <tr><td>A</td><td>a hint, and secrets sparkle</td></tr>
       </table>
-      <p style="color:var(--soft);margin:10px 0 0;font-size:15px">Hikari can't be hurt, which makes player 2 perfect for a small helper sitting next to you.</p>
-    </div>
-  </div>
+      <table class="keys">
+        <tr><th>Mega Drive pad 2</th><th>Hikari does</th></tr>
+        <tr><td>D-pad</td><td>float about (through walls!)</td></tr>
+        <tr><td>A</td><td>a little spark that finds the nearest monster</td></tr>
+        <tr><td>B</td><td>a glow that dazes monsters</td></tr>
+        <tr><td>C</td><td>a hint, and secrets sparkle</td></tr>
+      </table>
+      <p>In the settings you can switch on HIKARI CAN'T BE KNOCKED OUT. That makes player 2 perfect for a small helper sitting next to you.</p>
+    </article>
+    <article class="leaf" id="worlds">
+      <h3>Seven worlds</h3>
+      <ul class="worlds">
+        <li><a href="guide/haunted-lands.html"><img class="px" src="img/tv/graveyard.webp" alt="" loading="lazy" width="320" height="224"><b>The Haunted Lands</b></a></li>
+        <li><a href="guide/ice-world.html"><img class="px" src="img/tv/snow.webp" alt="" loading="lazy" width="320" height="224"><b>The Ice World</b></a></li>
+        <li><a href="guide/desert.html"><img class="px" src="img/tv/desert.webp" alt="" loading="lazy" width="320" height="224"><b>The Desert</b></a></li>
+        <li><a href="guide/fire-world.html"><img class="px" src="img/tv/lava.webp" alt="" loading="lazy" width="320" height="224"><b>The Fire World</b></a></li>
+        <li><a href="guide/electric-world.html"><img class="px" src="img/tv/storm.webp" alt="" loading="lazy" width="320" height="224"><b>The Electric World</b></a></li>
+        <li><a href="guide/sweet-world.html"><img class="px" src="img/tv/candy.webp" alt="" loading="lazy" width="320" height="224"><b>Candy World</b></a></li>
+        <li><a href="guide/space-station.html"><img class="px" src="img/tv/moon.webp" alt="" loading="lazy" width="320" height="224"><b>Space and the moon</b></a></li>
+        <li><a href="guide/sea-ship.html"><img class="px" src="img/tv/ship.webp" alt="" loading="lazy" width="320" height="224"><b>And the open sea</b></a></li>
+      </ul>
+    </article>
+    <article class="leaf" id="bosses">
+      <h3>47 bosses</h3>
+      <p class="fine">Tap a name to see how to beat him, her or it. (The Troll-Dragon keeps coming back.)</p>
+<!--bosses-->
+<div class="crew"><h4>The Haunted Lands</h4><p><a href="guide/bosses.html#boss-steam">The Steam Dancer</a> <a href="guide/bosses.html#boss-holeeater">The Hole Eater</a> <a href="guide/bosses.html#boss-worm">The Gloom Worm</a> <a href="guide/bosses.html#boss-lurker">The Lake Lurker</a> <a href="guide/bosses.html#boss-steereye">Steer Eye</a> <a href="guide/bosses.html#boss-statue">The Stone Sentinel</a> <a href="guide/bosses.html#boss-wraith">The Wall Wraith</a> <a href="guide/bosses.html#boss-graveface">The Grave Face</a> <a href="guide/bosses.html#boss-putdown">Put-Down, Put-Up</a> <a href="guide/bosses.html#boss-final_1">Mixed-Up Troll-Dragon</a> <a href="guide/bosses.html#boss-bride">The Lily Bride</a> <a href="guide/bosses.html#boss-boss">The Horned Scorpion Wolf</a> <a href="guide/bosses.html#boss-lighteye">Light Eye</a></p></div>
+<div class="crew"><h4>The Ice World</h4><p><a href="guide/bosses.html#boss-runner">The Ice Runner</a> <a href="guide/bosses.html#boss-hospital">The Hospital</a> <a href="guide/bosses.html#boss-golem">The Glacier Golem</a> <a href="guide/bosses.html#boss-icedancer">The Ice Steam Dancer</a> <a href="guide/bosses.html#boss-penguin">Ice Drill Penguin</a> <a href="guide/bosses.html#boss-rocket">The Ice Rocket</a> <a href="guide/bosses.html#boss-badkey">The Bad Key</a> <a href="guide/bosses.html#boss-spider">The Horned Spider</a> <a href="guide/bosses.html#boss-final_2">Mixed-Up Troll-Dragon</a></p></div>
+<div class="crew"><h4>The Desert</h4><p><a href="guide/bosses.html#boss-scarab">The Scarab King</a> <a href="guide/bosses.html#boss-desertwolf">The Desert Scorpion Wolf</a> <a href="guide/bosses.html#boss-dustknight">The Dust Knight</a> <a href="guide/bosses.html#boss-final_3">Mixed-Up Troll-Dragon</a></p></div>
+<div class="crew"><h4>The Fire World</h4><p><a href="guide/bosses.html#boss-ogre">The Cinder Ogre</a> <a href="guide/bosses.html#boss-boulder">The Special Boulder</a> <a href="guide/bosses.html#boss-elespike">Elespike</a> <a href="guide/bosses.html#boss-ogre_sv">The Cinder Ogre (the Deep Forge)</a> <a href="guide/bosses.html#boss-snake">The Snake of Fire</a> <a href="guide/bosses.html#boss-antqueen">The Fire-Ant Queen</a> <a href="guide/bosses.html#boss-missile">Boss Missile</a> <a href="guide/bosses.html#boss-slaptitan">Slap Titan</a> <a href="guide/bosses.html#boss-firedragon">Kiln Dragon</a> <a href="guide/bosses.html#boss-final_4">Mixed-Up Troll-Dragon</a></p></div>
+<div class="crew"><h4>The sea</h4><p><a href="guide/bosses.html#boss-jellyboss">The Poisonous Jellyfish</a> <a href="guide/bosses.html#boss-oceangiant">The Ocean Giant</a> <a href="guide/bosses.html#boss-ghostcaptain">Captain Blackwater</a></p></div>
+<div class="crew"><h4>The Sweet World</h4><p><a href="guide/bosses.html#boss-gobstopper">The Great Gobstopper</a> <a href="guide/bosses.html#boss-sourmachine">Sword Swapper</a></p></div>
+<div class="crew"><h4>The moon and the space station</h4><p><a href="guide/bosses.html#boss-holemaker">The Maker of Black Holes</a> <a href="guide/bosses.html#boss-streetdancer">The Street Dancer</a> <a href="guide/bosses.html#boss-lakegang">The Lake Castle Gang</a> <a href="guide/bosses.html#boss-grassserpent">The Grass Serpent</a> <a href="guide/bosses.html#boss-waterdragon">The Water Dragon</a> <a href="guide/bosses.html#boss-badcape">The Bad Cape</a></p></div>
+<!--/bosses-->
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
 </section>
 
-<footer>
-  <p>Made at home by a five year old and his dad. No ads, no trackers, no cookies.</p>
-  <p><a href="guide/">The guide</a> &middot; <a href="credits.html">Credits and licences</a> &middot; <a href="#tip">Pay what you like</a></p>
-  <p style="font-size:13px">Not affiliated with or endorsed by SEGA or Nintendo. Mega Drive, Genesis and Nintendo Switch are trademarks of their owners.</p>
-</footer>
+<!-- ======================================================== THE JAR -->
+<section class="place talk small" id="tip" data-spot="tip" aria-labelledby="h-tip" tabindex="-1">
+  <header class="plaque"><h2 id="h-tip">PAY WHAT YOU LIKE</h2></header>
+  <div class="pages"><div class="flow">
+    <article class="leaf">
+      <h3>Nothing is fine!</h3>
+      <p>HOW SCARY is free to play and free to download, and it always will be. If it made your family laugh (or scream) and you would like to say thanks, you can leave a small tip. It is completely optional and you get exactly the same game either way.</p>
+      <p class="cta tips">
+        <a class="key" href="https://paypal.me/referref/2AUD" rel="noopener">A$2</a>
+        <a class="key" href="https://paypal.me/referref/5AUD" rel="noopener">A$5</a>
+        <a class="key" href="https://paypal.me/referref/10AUD" rel="noopener">A$10</a>
+        <a class="key ghost" href="https://paypal.me/referref" rel="noopener">ANY AMOUNT</a>
+      </p>
+      <p class="fine">Opens PayPal. Or just <a href="#download">grab the game</a>.</p>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
+</section>
 
-</div>
+<!-- ======================================================== THE CASSETTE PLAYER -->
+<section class="place tape" id="credits" data-spot="credits" aria-labelledby="h-credits" tabindex="-1">
+  <header class="plaque"><h2 id="h-credits">CREDITS</h2></header>
+  <nav class="tabs" aria-label="On the cassette"><a href="#credits-game">THE GAME</a><a href="#credits-sound">VOICES + SOUNDS</a><a href="#credits-soft">SOFTWARE</a><a href="#credits-small">SMALL PRINT</a></nav>
+  <div class="pages"><div class="flow">
+    <article class="leaf" id="credits-game">
+      <h3>Side A: the game</h3>
+      <p>HOW SCARY was designed by a five year old and programmed with help from a grown-up and a robot. Made at home. No ads, no trackers, no cookies.</p>
+      <ul>
+        <li><b>Story, worlds, monsters, bosses and spirits:</b> a five year old (with his dad taking notes).</li>
+        <li><b>Code, pixel art and music:</b> made for this game by the family, with an AI coding assistant. All songs are original.</li>
+        <li><b>This den:</b> its shapes, pictures and light are made by our own programs, from the game's own art.</li>
+      </ul>
+      <p class="cta jsonly"><button type="button" class="key" id="tape" aria-pressed="false">PLAY A SONG</button></p>
+    </article>
+    <article class="leaf" id="credits-sound">
+      <h3>Voices and sounds</h3>
+      <p>Every voice in the game is synthetic, made on a home computer with open text-to-speech models: Kokoro-82M (Apache 2.0), Chatterbox by Resemble AI (MIT) and Qwen3-TTS VoiceDesign (Apache 2.0). No real person's voice was copied.</p>
+      <p>The sound effects are from OpenGameArt.org, dedicated to the public domain (CC0). Thank you!</p>
+    </article>
+    <article class="leaf" id="credits-soft">
+      <h3>Side B: software</h3>
+      <ul>
+        <li><b>In the game:</b> SGDK (MIT), ymfm (BSD 3-clause), Opus (BSD 3-clause), libnx (ISC), Emscripten (MIT / NCSA).</li>
+        <li><b>In this room:</b> <a href="den/three-LICENSE.txt">three.js</a> (MIT) draws it.</li>
+      </ul>
+      <p class="cta"><a class="key" href="credits.html">ALL CREDITS AND LICENCES</a></p>
+    </article>
+    <article class="leaf" id="credits-small">
+      <h3>The small print</h3>
+      <p><b>Privacy:</b> this website has no analytics, no cookies and loads nothing from other sites. The browser version keeps your save in your own browser and never sends it anywhere. The tip buttons go to PayPal.</p>
+      <p><b>Trademarks:</b> HOW SCARY is a fan-made homebrew game. Not affiliated with or endorsed by SEGA, Nintendo or the LEGO Group. Mega Drive, Genesis and Nintendo Switch are trademarks of their owners.</p>
+    </article>
+  </div></div>
+  <a class="back" href="#home">BACK TO THE ROOM</a>
+</section>
+</main>
+
+<div id="load" class="jsonly" role="status"><span>THE LAMPS ARE WARMING UP</span><i><b id="bar"></b></i></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<script type="module" src="den/ui.js"></script>
 </body>
 </html>
