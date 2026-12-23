@@ -52,13 +52,9 @@
   </nav>
 </div>
 
-<!-- first words, bottom left, in one of the game's talking boxes -->
-<header id="hello">
-  <h1><img class="px" src="img/logo.png" alt="HOW SCARY" width="301" height="60"></h1>
-  <p class="tag">A spooky-cute adventure <em>designed by a five year old</em> with his dad.</p>
-  <p class="cta"><a class="key go" href="play/" data-tv>PLAY NOW</a> <a class="key" href="#about">WHAT IS IT?</a></p>
-  <p class="hint"><span class="hk" aria-hidden="true"></span><span><b>HIKARI:</b> <span id="say">WELCOME TO THE DEN! TOUCH ANYTHING THAT GLOWS.</span></span></p>
-</header>
+<h1 class="sr">HOW SCARY</h1>
+<!-- what Hikari says when somebody clicks on her or on a toy: she says it aloud (snd/hikari), and the words float there for a moment -->
+<p id="bubble" aria-hidden="true"></p>
 
 <!-- the plain menu: always there, works without JavaScript -->
 <details id="menu">
@@ -283,8 +279,15 @@
 <!-- ======================================================== THE PINBOARD -->
 <section class="place cork" id="board" data-spot="board" aria-labelledby="h-board" tabindex="-1">
   <header class="plaque"><h2 id="h-board">THE PINBOARD</h2></header>
-  <nav class="tabs" aria-label="On the pinboard"><a href="#controls">BROWSER + SWITCH</a><a href="#controls-md">MEGA DRIVE</a><a href="#controls-p2">PLAYER 2</a><a href="#worlds">WORLDS</a><a href="#bosses">BOSSES</a></nav>
+  <nav class="tabs" aria-label="On the pinboard"><a href="#welcome">WHAT IS IT?</a><a href="#controls">BROWSER + SWITCH</a><a href="#controls-md">MEGA DRIVE</a><a href="#controls-p2">PLAYER 2</a><a href="#worlds">WORLDS</a><a href="#bosses">BOSSES</a></nav>
   <div class="pages"><div class="flow">
+    <article class="leaf" id="welcome">
+      <h3>What is HOW SCARY?</h3>
+      <p><img class="px" src="img/logo.png" alt="" width="301" height="60"></p>
+      <p>A spooky-cute adventure <b>designed by a five year old</b> with his dad.</p>
+      <p>Free to play: here on the TV, on a homebrew Switch or on a Mega Drive.</p>
+      <p class="cta"><a class="key go" href="play/" data-tv>PLAY NOW</a> <a class="key" href="#about">MORE ABOUT IT</a></p>
+    </article>
     <article class="leaf" id="controls">
       <h3>Controls: browser and Switch</h3>
       <p class="fine">You fight with spirits: each button summons one. Walk into things to push stones, open chests and talk.</p>

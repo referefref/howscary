@@ -35,21 +35,21 @@ a { color: inherit; }
 .sign { padding: 0 11px; } .sign:hover, .sign.on, .sign:focus-visible { color: var(--moon); } .sign:hover::before, .sign.on::before, .sign:focus-visible::before { border-color: var(--slime); background: #0d2414; } .sign:focus-visible { outline: none; } .sign:focus-visible::before { outline: 3px solid #fff; }
 .sign.big { font-size: 24px; min-height: 56px; padding: 0 22px; color: #0c1f10; } .sign.big::before { inset: 4px 0; background: var(--slime); border-color: #d8ffd0; } .sign.big:hover, .sign.big.on, .sign.big:focus-visible { color: #000; } .sign.big:hover::before, .sign.big.on::before, .sign.big:focus-visible::before { background: #a8ffb0; border-color: #fff; }
 .live .sign { left: 0; top: 0; transform: translate(-999px, 0); } .live .sign.off { opacity: 0; pointer-events: none; visibility: hidden; }
-.in .signs, .in #hello, .in #arrows { opacity: 0; visibility: hidden; pointer-events: none; } .signs, #hello, #arrows { transition: opacity .3s, visibility .3s; }
+.in .signs, .in #arrows { opacity: 0; visibility: hidden; pointer-events: none; } .signs, #arrows { transition: opacity .3s, visibility .3s; }
 
 /* ------------------------------------------------------------------ the first words */
-#hello { position: absolute; left: calc(18px + var(--sl)); bottom: calc(18px + var(--sb)); width: min(430px, calc(100vw - 36px)); z-index: 3; padding: 14px 18px 12px; background: rgba(6, 4, 14, .86); border: 3px solid var(--green); outline: 3px solid #05210e; border-radius: 4px; box-shadow: 0 8px 30px rgba(0, 0, 0, .55); }
-#hello h1 { margin: 0; line-height: 0; } #hello h1 img { width: 100%; max-width: 250px; height: auto; } .live #hello h1, .js #hello h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#hello .tag { margin: 0 0 10px; font: 15px/1.5 var(--pixel); } #hello em { font-style: normal; color: var(--candy); }
-@media (min-aspect-ratio: 1/1) and (min-height: 481px) { #hello { left: 50%; transform: translateX(-50%); width: min(980px, calc(100vw - 36px)); display: grid; grid-template-columns: 1fr auto; gap: 0 20px; align-items: center; padding: 10px 18px; } #hello .cta { grid-area: 1 / 2 / 3 / 3; margin: 0; } #hello .tag { margin: 0 !important; } #hello .hint { margin: 4px 0 0 !important; } }
-#hello .hint { display: flex; gap: 10px; align-items: center; margin: 10px 0 0; font: 13px/1.45 var(--pixel); color: #fff; } #hello .hint b { color: var(--sea); font-weight: 400; }
+
+
+
+@media (min-aspect-ratio: 1/1) and (min-height: 481px) { }
+
 .hk { flex: 0 0 40px; height: 40px; background: url(icons.webp) -192px -128px / 512px 192px; transform: scale(.72); margin: -12px; width: 64px; height: 64px; flex-basis: 64px; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
 .key { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 4px 18px 0; font: 17px/1 var(--pixel); color: #20122e; background: var(--moon); text-decoration: none; border: 3px solid #0a0612; border-radius: 6px; box-shadow: inset 0 3px 0 rgba(255, 255, 255, .55), inset 0 -4px 0 rgba(0, 0, 0, .22), 0 4px 0 #0a0612; cursor: pointer; transition: transform .08s, box-shadow .08s; }
 .key:hover { filter: brightness(1.1); } .key:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .4), 0 0 0 #0a0612; }
 .key.go { background: var(--slime); } .key.sea { background: var(--sea); } .key.candy { background: var(--candy); } .key.ghost { background: #cdb8ee; } .key small { font-size: 13px; opacity: .8; } .js .key.jsonly { display: inline-flex; }
-@media (max-width: 700px) and (orientation: portrait) { #hello { left: 10px; right: 10px; bottom: calc(10px + var(--sb)); width: auto; padding: 10px 14px; } #hello .tag { font-size: 13px; margin-bottom: 6px; } #hello .cta { margin: 6px 0; } #hello .hint { margin-top: 4px; font-size: 12px; } }
-@media (max-height: 480px) { #hello { width: min(330px, 40vw); padding: 8px 12px; } #hello .tag { font-size: 11px; margin-bottom: 4px; } #hello .cta { margin: 4px 0 0; } #hello .key { min-height: 42px; font-size: 14px; padding: 2px 12px 0; } #hello .hint { display: none; } .sign { font-size: 12px; } .sign.big { font-size: 18px; } }
+@media (max-width: 700px) and (orientation: portrait) { }
+@media (max-height: 480px) { .sign { font-size: 12px; } .sign.big { font-size: 18px; } }
 
 /* ------------------------------------------------------------------ the menu */
 #menu { position: absolute; top: calc(14px + var(--st)); right: calc(14px + var(--sr)); z-index: 30; }
@@ -119,7 +119,7 @@ table.keys { width: 100%; border-collapse: collapse; font-size: 16px; line-heigh
 
 /* ------------------------------------------------------------------ the picture only (no WebGL, no JavaScript): it leans in to the place you choose */
 .flatbox { transition: transform .9s cubic-bezier(.4, .1, .2, 1), filter .6s; transform-origin: 50% 50%; } body:not(.live):has(.place:target) .flatbox, body:not(.live):has(.place :target) .flatbox, body.in:not(.live) .flatbox { filter: brightness(.7); }
-body:not(.live):has(.place:target) #hello, body:not(.live):has(.place :target) #hello, body:not(.live):has(.place:target) .signs, body:not(.live):has(.place :target) .signs { visibility: hidden; }
+body:not(.live):has(.place:target) .signs, body:not(.live):has(.place :target) .signs { visibility: hidden; }
 .plainroom .flatbox { transform: translate(calc(-50% + var(--fx, 0%)), calc(-50% + var(--fy, 0%))) scale(var(--fs, 1)); }
 #load { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 4; font: 13px/1 var(--pixel); color: var(--moon); text-shadow: 0 2px 0 #000; text-align: center; transition: opacity .5s; } .js #load { display: block; } #load i { display: block; width: 190px; height: 10px; margin: 9px auto 0; border: 2px solid var(--moon); background: #0008; } #bar { display: block; height: 100%; width: 0; background: var(--slime); } .live #load, .plainroom #load { opacity: 0; visibility: hidden; }
 @media (max-width: 1000px) { #load { top: 72px; bottom: auto; } }
@@ -136,6 +136,17 @@ body:not(.live):has(.place:target) #hello, body:not(.live):has(.place :target) #
 .placed .signs { left: 0; top: 0; width: 100%; height: 100%; transform: none; } .placed .sign { left: 0; top: 0; }
 @media (max-width: 700px) and (orientation: portrait) {
   .place { top: 19dvh; } .place.small { top: 34dvh; } body { font-size: 16px; line-height: 1.42; } .gallery figure { width: 47%; margin: 0 1% 6px; } .gallery figcaption { font-size: 9px; min-height: 30px; padding-top: 5px; } .leaf p { margin-bottom: 9px; } .oni img { max-height: calc(var(--ph, 480px) - 265px); } .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; } .stats li { font-size: 13px; } .stats b { font-size: 21px; }
-  #hello .cta { flex-wrap: nowrap; } #hello .cta .key { font-size: 13px; padding: 4px 11px 0; flex: 1; white-space: nowrap; } #hello .tag { font-size: 12px; } .lightbox .key { font-size: 13px; padding: 4px 12px 0; }
+  .lightbox .key { font-size: 13px; padding: 4px 12px 0; }
 }
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) { .place { grid-template-rows: auto minmax(0, 1fr) auto; } .place.small { grid-template-rows: minmax(0, 1fr) auto; } .tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; } .tabs a { flex: none; } .gallery figcaption { font-size: 9px; min-height: 0; } .lightbox img { width: min(100%, calc((100dvh - 105px) * var(--r))); } .lightbox .key { min-height: 40px; } }
+
+/* the names of things show only when the mouse is on them (or a key brings you there). In the 3D room the things themselves are clicked, so the names let the mouse through */
+.sign { opacity: 0; } .sign.on, .sign:hover, .sign:focus-visible { opacity: 1; } .live .sign { pointer-events: none; } .live .sign.off { opacity: 0; }
+body:not(.live) .sign::after { content: ""; position: absolute; inset: -34px -24px; }
+@media (hover: none) { .plainroom .sign { opacity: 1; } .plainroom .sign::after { display: none !important; } }       /* the plain picture on a touch screen: nothing there can glow, so the names stay */
+
+/* what Hikari says */
+#bubble { position: absolute; left: 0; top: 0; z-index: 4; margin: 0; max-width: min(300px, calc(100vw - 24px)); padding: 11px 14px 8px; font: 14px/1.45 var(--pixel); color: #20122e; background: #fff8e6; border: 3px solid #0a0612; border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+#bubble.on { opacity: 1; visibility: visible; } .in #bubble { opacity: 0; visibility: hidden; }
+@media (max-height: 520px) { #welcome img { display: none; } #welcome .cta { margin: 6px 0 0; } }       /* a phone on its side: room for the buttons */
+#welcome img { max-width: 100%; height: auto; }
