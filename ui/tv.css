@@ -36,3 +36,7 @@
 [data-mode=desk] .fb kbd { right: -9px; bottom: -9px; } [data-mode=desk] .fb b { padding: 0; }
 .dp kbd { position: absolute; font-size: 11px; padding: 4px 4px 2px; border-bottom-width: 3px; color: #20122e; } .k1 { left: 50%; top: -9px; transform: translateX(-50%); } .k2 { left: 50%; bottom: -9px; transform: translateX(-50%); } .k3 { left: -9px; top: 50%; transform: translateY(-50%); } .k4 { right: -9px; top: 50%; transform: translateY(-50%); }
 [data-mode=desk] .dp em { left: auto; right: calc(100% - 8px); bottom: 2px; transform: none; }
+/* L and R on the controller's shoulders: rounded to the outside, their names on the inside */
+[data-mode=desk] .sh[data-b=L] { border-radius: 2.2em .6em .5em .8em; } [data-mode=desk] .sh[data-b=R] { border-radius: .6em 2.2em .8em .5em; }
+[data-mode=desk] .sh em { bottom: 1px; transform: none; } [data-mode=desk] .sh[data-b=L] em { left: calc(100% + 9px); } [data-mode=desk] .sh[data-b=R] em { left: auto; right: calc(100% + 9px); }
+[data-mode=desk] .sh[data-b=R] kbd { right: auto; left: 6px; } [data-mode=desk] .sh[data-b=R] b { margin: 0 0 0 26%; }
