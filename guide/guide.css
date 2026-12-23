@@ -21,7 +21,7 @@ html{scroll-padding-top:calc(var(--tb,100px) + 12px)}
 .topbar nav{display:flex;gap:2px;overflow-x:auto;padding:4px 14px 7px;scrollbar-width:thin;max-width:1160px;margin:0 auto}
 .topbar nav a{flex:0 0 auto;text-decoration:none;color:var(--soft);font-weight:700;padding:4px 11px;border-radius:999px;font-size:15px}
 .topbar nav a:hover,.topbar nav a.on{background:var(--card2);color:#fff}
-@media (max-width:700px){.bhome{display:none}.barrow{padding:8px 12px 2px;gap:8px}.topbar .brand span{display:none}.topbar .brand{font-size:15px}}
+@media (max-width:700px){.bhome{font-size:14px} .bhome span{display:none} .bplay{padding:5px 9px} .gsearch input{min-width:0;width:100%}.barrow{padding:8px 12px 2px;gap:8px}.topbar .brand span{display:none}.topbar .brand{font-size:15px}}
 @media (min-width:1000px){.topbar nav{flex-wrap:wrap;overflow:visible}.topbar nav a{padding:3px 9px;font-size:14.5px}}
 /* search */
 .gsearch{position:relative}
